@@ -1,0 +1,110 @@
+﻿version: "3.8"
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: rumah_kreatif
+      POSTGRES_USER: rumah_kreatif
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets:
+      - db_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - umkm-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rumah_kreatif -d rumah_kreatif"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.labels.storage == true
+      restart_policy:
+        condition: on-failure
+
+  portal:
+    image: ghcr.io/iisnhadisyah/rumah-kreatif-umkm:1.0
+    environment:
+      NODE_ENV: production
+      APP_PORT: "4002"
+      APP_HOST: "0.0.0.0"
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: rumah_kreatif
+      DB_USER: rumah_kreatif
+      DB_PASSWORD_FILE: /run/secrets/db_password
+      SESSION_SECRET_FILE: /run/secrets/session_secret
+      COOKIE_SECURE: "false"
+      NEXTCLOUD_URL: "http://100.94.186.14:8082"
+      FOLDER_1: "Modul UMKM"
+      FOLDER_2: "Tugas-Peserta"
+    secrets:
+      - db_password
+      - session_secret
+    networks:
+      - umkm-network
+    ports:
+      - target: 4002
+        published: 4003
+        protocol: tcp
+        mode: ingress
+    deploy:
+      replicas: 3
+      update_config:
+        parallelism: 1
+        delay: 10s
+        order: start-first
+        failure_action: rollback
+      rollback_config:
+        parallelism: 1
+        order: stop-first
+      restart_policy:
+        condition: on-failure
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 256M
+        reservations:
+          cpus: "0.10"
+          memory: 64M
+
+  nextcloud:
+    image: nextcloud:latest
+    environment:
+      NEXTCLOUD_TRUSTED_DOMAINS: "localhost 100.94.186.14"
+    volumes:
+      - nextcloud-umkm-data:/var/www/html
+    networks:
+      - umkm-network
+    ports:
+      - target: 80
+        published: 8083
+        protocol: tcp
+        mode: ingress
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.labels.storage == true
+      restart_policy:
+        condition: on-failure
+
+networks:
+  umkm-network:
+    external: true
+
+volumes:
+  postgres_data:
+  nextcloud-umkm-data:
+    external: true
+    name: nextcloud-umkm-data
+
+secrets:
+  db_password:
+    external: true
+  session_secret:
+    external: true

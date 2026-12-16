@@ -1,0 +1,20 @@
+﻿CREATE TABLE IF NOT EXISTS pengguna (
+    id BIGSERIAL PRIMARY KEY,
+    username VARCHAR(50) UNIQUE NOT NULL,
+    nama VARCHAR(150) NOT NULL,
+    peran VARCHAR(20) NOT NULL DEFAULT 'user'
+        CHECK (peran IN ('admin', 'user')),
+    sandi TEXT NOT NULL,
+    dibuat TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS aktivitas (
+    id BIGSERIAL PRIMARY KEY,
+    waktu TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    username VARCHAR(50) NOT NULL,
+    aksi TEXT NOT NULL,
+    server VARCHAR(150)
+);
+
+CREATE INDEX IF NOT EXISTS idx_aktivitas_waktu
+ON aktivitas (waktu DESC);

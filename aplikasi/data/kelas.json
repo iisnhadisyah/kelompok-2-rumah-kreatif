@@ -1,0 +1,35 @@
+[
+  {
+    "kode": "FB",
+    "nama": "Foto Produk dengan HP",
+    "ket": "4 pertemuan",
+    "sesi": [
+      "Cahaya",
+      "Komposisi",
+      "Edit",
+      "Praktik"
+    ]
+  },
+  {
+    "kode": "MP",
+    "nama": "Jualan di Marketplace",
+    "ket": "5 pertemuan",
+    "sesi": [
+      "Buka toko",
+      "Foto & deskripsi",
+      "Iklan",
+      "Ongkir",
+      "Evaluasi"
+    ]
+  },
+  {
+    "kode": "KU",
+    "nama": "Pembukuan Sederhana",
+    "ket": "3 pertemuan",
+    "sesi": [
+      "Kas",
+      "Laba rugi",
+      "Praktik"
+    ]
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "name": "pelatihan-umkm",
+  "version": "1.0.0",
+  "description": "Portal pelatihan UMKM (Nextcloud)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "db:init": "node database/init.js",
+    "db:migrate-legacy": "node database/migrate-legacy.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "pg": "^8.23.1"
+  }
+}

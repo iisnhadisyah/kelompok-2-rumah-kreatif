@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+node_modules/
+npm-debug.log*
+.git/
+.DS_Store
+Thumbs.db
+data-app/
+*.log
+aplikasi/aplikasi.tar.gz
+
+*.backup
